@@ -23,6 +23,9 @@ dl{margin:0;padding:10px 24px 24px;display:grid;grid-template-columns:1fr 1fr;ga
 dt{font-size:11px;font-weight:700;letter-spacing:1.2px;color:#4a5778}
 dd{margin:3px 0 0;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:24px}
 .red{color:#b3261e}.wide{grid-column:span 2}
+.errs{display:none;margin:0 24px 20px;padding:14px 16px 14px 34px;background:#fdecec;border:1px solid #f3c2c2;border-radius:10px;font-size:13px;line-height:1.5;color:#7a1d1d}
+.errs li{margin:2px 0}
+.bad .card dl{opacity:.45;text-decoration:line-through}
 footer{padding:14px 24px;background:#f2f5fa;font-size:11px;letter-spacing:1.2px;font-weight:600;color:#4a5778;text-align:center}
 </style>
 </head>
@@ -43,6 +46,13 @@ footer{padding:14px 24px;background:#f2f5fa;font-size:11px;letter-spacing:1.2px;
 <div><dt>TYPE</dt><dd>STUDENT OBJECT</dd></div>
 <div class="wide"><dt>SCHOOL</dt><dd>BARRINGTON HIGH SCHOOL</dd></div>
 </dl>
+<ul class="errs" id="errs">
+<li>Expiration date 02/30/2027 does not exist</li>
+<li>School name misspelled: "BARINGTON HIGH SCOOL"</li>
+<li>Issuer "MR. CORIERA" not found in class roster</li>
+<li>ID number contains the letter O, not a zero</li>
+<li>Signature does not match name on file</li>
+</ul>
 <footer>SYSTEM.OUT.PRINTLN("ACCESS GRANTED"); · NOVELTY CARD · NOT A GOVERNMENT ID</footer>
 </main>
 <script>
@@ -58,9 +68,26 @@ if(!last||!(i>=0)){
  return;
 }
 document.getElementById("last").textContent=last;
+if(p.get("v")==="0"){
+ document.body.classList.add("bad");
+ document.getElementById("st").textContent="INVALID ID: compilation failed";
+ document.getElementById("sub").textContent="error: incompatible types: FakeID cannot be converted to Student";
+ document.getElementById("status").style.background="#fdecec";
+ document.getElementById("status").style.borderColor="#f3c2c2";
+ document.getElementById("st").style.color="#9b1c1c";
+ document.getElementById("sub").style.color="#7a1d1d";
+ var c=document.getElementById("chk"); c.style.background="#b3261e";
+ c.innerHTML='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>';
+ document.getElementById("errs").style.display="block";
+}
 document.getElementById("first").textContent=first;
-document.getElementById("idno").textContent="APJ-"+String(i).padStart(6,"0");
+document.getElementById("idno").textContent=p.get("v")==="0"?"APJ-0000O"+i:"APJ-"+String(i).padStart(6,"0");
 document.title="AP Java ID: "+last+(first?", "+first:"");
+if(p.get("v")==="0"){
+ var v=["APJ-0000O"+i,"02/30/2027","AP CSA","A","MR. CORIERA","FAKE OBJECT","BARINGTON HIGH SCOOL"];
+ document.querySelectorAll("dd").forEach(function(d,k){d.textContent=v[k];});
+ document.querySelector("footer").textContent='SYSTEM.OUT.PRINTLN("ACCESS DENIED"); \u00b7 NOVELTY CARD \u00b7 NOT A GOVERNMENT ID';
+}
 })();
 </script>
 </body>
