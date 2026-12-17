@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AP Java ID</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:Inter,sans-serif;color:#1b2540;background:#eaf1fa;background-image:repeating-linear-gradient(35deg,rgba(150,120,190,.10) 0 1px,transparent 1px 7px),repeating-linear-gradient(-35deg,rgba(110,160,215,.10) 0 1px,transparent 1px 7px),linear-gradient(160deg,#e3ecf9,#f3e8f1 60%,#e8f3ee);display:flex;justify-content:center;padding:28px 16px}
+.card{width:100%;max-width:440px;background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 10px 30px rgba(31,58,104,.15)}
+header{background:#1f3a68;color:#fff;padding:22px 24px 18px;border-bottom:5px solid #e59a3c}
+.school{font-family:'Barlow Condensed',sans-serif;font-weight:600;letter-spacing:3px;font-size:14px;color:#f2c38a}
+h1{margin:2px 0 0;font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:38px;letter-spacing:2px}
+.status{display:flex;align-items:center;gap:14px;padding:20px 24px;background:#e7f5ec;border-bottom:1px solid #cfe8d8}
+.check{width:44px;height:44px;border-radius:50%;background:#1d7a46;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.status b{display:block;font-size:18px;color:#14592f}
+.status span{font-size:13px;color:#2f5d43}
+.name{padding:20px 24px 6px}
+.last{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:40px;line-height:1}
+.first{font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:30px}
+dl{margin:0;padding:10px 24px 24px;display:grid;grid-template-columns:1fr 1fr;gap:16px 20px}
+dt{font-size:11px;font-weight:700;letter-spacing:1.2px;color:#4a5778}
+dd{margin:3px 0 0;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:24px}
+.red{color:#b3261e}.wide{grid-column:span 2}
+footer{padding:14px 24px;background:#f2f5fa;font-size:11px;letter-spacing:1.2px;font-weight:600;color:#4a5778;text-align:center}
+</style>
+</head>
+<body>
+<main class="card">
+<header><div class="school">BARRINGTON HIGH SCHOOL</div><h1>AP JAVA ID</h1></header>
+<div class="status" id="status">
+<div class="check" id="chk"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></div>
+<div><b id="st">Valid ID: compiled successfully</b><span id="sub">Good through 06/18/2027</span></div>
+</div>
+<div class="name"><div class="last" id="last">—</div><div class="first" id="first"></div></div>
+<dl>
+<div><dt>ID NO.</dt><dd class="red" id="idno">—</dd></div>
+<div><dt>EXPIRES</dt><dd class="red">06/18/2027</dd></div>
+<div><dt>CLASS</dt><dd>AP CSA</dd></div>
+<div><dt>PERIOD</dt><dd>A</dd></div>
+<div><dt>ISSUED BY</dt><dd>MR. CORREIA</dd></div>
+<div><dt>TYPE</dt><dd>STUDENT OBJECT</dd></div>
+<div class="wide"><dt>SCHOOL</dt><dd>BARRINGTON HIGH SCHOOL</dd></div>
+</dl>
+<footer>SYSTEM.OUT.PRINTLN("ACCESS GRANTED"); · NOVELTY CARD · NOT A GOVERNMENT ID</footer>
+</main>
+<script>
+(function(){
+var p=new URLSearchParams(location.search);
+var n=(p.get("n")||"").split(","), i=parseInt(p.get("i"),10);
+var last=(n[0]||"").trim().toUpperCase(), first=(n[1]||"").trim().toUpperCase();
+if(!last||!(i>=0)){
+ document.getElementById("st").textContent="No ID scanned";
+ document.getElementById("sub").textContent="Scan an AP Java ID to verify it";
+ document.getElementById("status").style.background="#f2f5fa";
+ document.getElementById("chk").style.background="#8a94ab";
+ return;
+}
+document.getElementById("last").textContent=last;
+document.getElementById("first").textContent=first;
+document.getElementById("idno").textContent="APJ-"+String(i).padStart(6,"0");
+document.title="AP Java ID: "+last+(first?", "+first:"");
+})();
+</script>
+</body>
+</html>
