@@ -26,12 +26,26 @@ dd{margin:3px 0 0;font-family:'Barlow Condensed',sans-serif;font-weight:700;font
 .errs{display:none;margin:0 24px 20px;padding:14px 16px 14px 34px;background:#fdecec;border:1px solid #f3c2c2;border-radius:10px;font-size:13px;line-height:1.5;color:#7a1d1d}
 .errs li{margin:2px 0}
 .bad .card dl{opacity:.45;text-decoration:line-through}
+.bad{filter:invert(1);background:#eaf1fa}
+.bad *{text-transform:uppercase!important;font-family:"Comic Sans MS","Comic Sans","Chalkboard SE",Papyrus,fantasy!important;letter-spacing:0!important}
+.bad .card{transform:rotate(-2.5deg);border-radius:0;border:6px dashed #0a0;box-shadow:12px 12px 0 #ff00ff}
+.bad header{background:#ff0;color:#f0f;border-bottom:8px double #0ff}
+.bad .school{color:#00f}
+.bad h1{font-size:50px;line-height:1;text-decoration:underline wavy #0f0;transform:skewX(-8deg)}
+.bad .name{background:#0ff;transform:rotate(1.5deg)}
+.bad .last{color:#f00;font-size:52px}
+.bad dl{background:repeating-linear-gradient(45deg,#ff0 0 12px,#fff 12px 24px)}
+.bad .errs{background:#000;color:#ff0;border:4px solid #f00;font-size:15px;font-weight:700}
+.bad footer{background:#f00;color:#fff;font-size:14px}
+.warn{display:none;background:#f00;color:#ff0;font-weight:900;text-align:center;padding:10px;font-size:18px;border-top:4px solid #000;border-bottom:4px solid #000}
+.bad .warn{display:block}
 footer{padding:14px 24px;background:#f2f5fa;font-size:11px;letter-spacing:1.2px;font-weight:600;color:#4a5778;text-align:center}
 </style>
 </head>
 <body>
 <main class="card">
 <header><div class="school">BARRINGTON HIGH SCHOOL</div><h1>AP JAVA ID</h1></header>
+<div class="warn">!!! WARNING !!! DOES NOT COMPILE !!! DO NOT TRUST THIS PERSON !!!</div>
 <div class="status" id="status">
 <div class="check" id="chk"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></div>
 <div><b id="st">Valid ID: compiled successfully</b><span id="sub">Good through 06/18/2027</span></div>
@@ -48,7 +62,7 @@ footer{padding:14px 24px;background:#f2f5fa;font-size:11px;letter-spacing:1.2px;
 </dl>
 <ul class="errs" id="errs">
 <li>Expiration date 02/30/2027 does not exist</li>
-<li>School name misspelled: "BARINGTON HIGH SCOOL"</li>
+<li>School name misspelled: "BARINGTON SCOOL"</li>
 <li>Issuer "MR. CORIERA" not found in class roster</li>
 <li>ID number contains the letter O, not a zero</li>
 <li>Signature does not match name on file</li>
@@ -79,12 +93,14 @@ if(p.get("v")==="0"){
  var c=document.getElementById("chk"); c.style.background="#b3261e";
  c.innerHTML='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>';
  document.getElementById("errs").style.display="block";
+ document.querySelector("h1").textContent="FAKE ID DETECTED";
+ document.querySelector(".school").textContent="AP JAVA ID: DOES NOT COMPILE";
 }
 document.getElementById("first").textContent=first;
 document.getElementById("idno").textContent=p.get("v")==="0"?"APJ-0000O"+i:"APJ-"+String(i).padStart(6,"0");
 document.title="AP Java ID: "+last+(first?", "+first:"");
 if(p.get("v")==="0"){
- var v=["APJ-0000O"+i,"02/30/2027","AP CSA","A","MR. CORIERA","FAKE OBJECT","BARINGTON HIGH SCOOL"];
+ var v=["APJ-0000O"+i,"02/30/2027","AP CSA","A","MR. CORIERA","FAKE OBJECT","BARINGTON SCOOL"];
  document.querySelectorAll("dd").forEach(function(d,k){d.textContent=v[k];});
  document.querySelector("footer").textContent='SYSTEM.OUT.PRINTLN("ACCESS DENIED"); \u00b7 NOVELTY CARD \u00b7 NOT A GOVERNMENT ID';
 }
